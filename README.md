@@ -70,9 +70,9 @@ Caso queiras registar uma transação sem usar voz, usando o padrão REST comum.
   "amount": 150.00,
   "category": "EDUCATION"
 }
-
-    O que acontece: O sistema guarda os dados normais e devolve o JSON da transação com o ID e a data de criação gerados.
 ```
+O que acontece: O sistema guarda os dados normais e devolve o JSON da transação com o ID e a data de criação gerados.
+
 
 ### 3. Listar Transações por Categoria 🔍
 
@@ -84,7 +84,7 @@ Para ver os dados que já estão gravados na base de dados.
 
     Exemplo prático: http://localhost:8080/transactions/GROCERIES
 
-    O que acontece: Devolve uma lista em JSON com todas as compras feitas em padarias, mercados, etc., que a IA guardou nessa categoria.
+O que acontece: Devolve uma lista em JSON com todas as compras feitas em padarias, mercados, etc., que a IA guardou nessa categoria.
 
 📚 Documentação Swagger
 
