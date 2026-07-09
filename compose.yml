@@ -1,0 +1,16 @@
+services:
+  database:
+    image: mariadb:lts
+    container_name: kairos-db
+    environment:
+      MARIADB_DATABASE: kairos
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_USER: kairos_user
+      MARIADB_PASSWORD: kairos_password
+    ports:
+      - "3310:3306"
+    volumes:
+      - kairos_data:/var/lib/mysql
+
+volumes:
+  kairos_data:
