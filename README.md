@@ -48,7 +48,7 @@ O **Kairos** é uma API RESTful de gestão financeira inovadora que vai além do
 
 Com a aplicação a correr localmente (na porta `8080`), podes testar os endpoints abaixo:
 
-### 1. Criar Transação via Áudio (Inteligência Artificial) 🎙️
+1. Criar Transação via Áudio (Inteligência Artificial) 🎙️
 Este é o endpoint principal que utiliza o Gemini Multimodal e Text-to-Speech.
 * **Método:** `POST`
 * **URL:** `http://localhost:8080/transactions/ai`
@@ -58,7 +58,7 @@ Este é o endpoint principal que utiliza o Gemini Multimodal e Text-to-Speech.
   * **Value:** Anexa um ficheiro de áudio `.mp3` ou `.wav` (Ex: *"Gastei 40 reais na padaria"*).
 * **O que acontece:** A IA vai extrair os dados, calcular, gravar no MariaDB e **devolver-te um ficheiro de áudio** com a resposta falada! (`Status: 201 Created`).
 
-### 2. Criar Transação Manualmente (Texto) 📝
+2. Criar Transação Manualmente (Texto) 📝
 Caso queiras registar uma transação sem usar voz, usando o padrão REST comum.
 * **Método:** `POST`
 * **URL:** `http://localhost:8080/transactions`
