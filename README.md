@@ -33,7 +33,7 @@ O **Kairos** é uma API RESTful de gestão financeira inovadora que vai além do
 
 ## 🚀 Como Testar a API (via Apidog / Postman)
 
-Com a aplicação a correr localmente (na porta `8080`), podes testar os endpoints abaixo:
+Com a aplicação correndo localmente (na porta `8080`), você pode testar os endpoints abaixo:
 
 ## 1. Criar Transação via Áudio (Inteligência Artificial) 🎙️
 Este é o endpoint principal que utiliza o Gemini Multimodal e Text-to-Speech.
