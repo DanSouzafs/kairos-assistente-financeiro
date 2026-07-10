@@ -13,7 +13,6 @@ O **Kairos** é uma API RESTful de gestão financeira inovadora que vai além do
 * **MariaDB** (Banco de Dados Relacional)
 * **Lombok** (Redução de Boilerplate)
 * **OpenAPI / Swagger** (Documentação da API)
-# 🚀 Kairos | Assistente Financeiro Inteligente por Voz
 
 O **Kairos** é uma API RESTful de gestão financeira inovadora que vai além do tradicional "CRUD". Construída com Java e Spring Boot, a aplicação utiliza Inteligência Artificial Multimodal (Spring AI + Google Gemini) para processar ficheiros de áudio, extrair dados financeiros estruturados, realizar cálculos matemáticos automáticos e responder ao utilizador com uma confirmação em áudio (Text-to-Speech).
 
