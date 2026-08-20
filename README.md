@@ -5,7 +5,7 @@ O **Kairos** é uma API RESTful de gestão financeira inovadora que vai além do
 ## 🛠️ Tecnologias Utilizadas
 
 * **Java 21**
-* **Spring Boot 4.10**
+* **Spring Boot 4.1.0.**
 * **Spring AI** (Integração com LLMs)
 * **Google Gemini API** (Processamento Multimodal e Raciocínio Logico)
 * **Text-to-Speech (TTS)** (Geração de resposta em áudio)
