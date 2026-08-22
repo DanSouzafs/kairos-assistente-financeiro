@@ -4,7 +4,7 @@ API REST desenvolvida com **Java e Spring Boot** para gerenciamento de transaç�
 
 O Kairos permite registrar transações manualmente ou através de comandos de voz. No fluxo com IA, um arquivo de áudio é processado para extrair informações financeiras estruturadas, como descrição, valor e categoria. Após o processamento, a transação é persistida no banco de dados e a aplicação pode gerar uma confirmação em áudio utilizando Text-to-Speech.
 
-Projeto desenvolvido durante o **Santander Bootcamp 2026 — AI Java Back-end**, com foco em Spring Boot, APIs REST e integração de aplicações Java com serviços de Inteligência Artificial.
+Projeto desenvolvido durante o **Santander Bootcamp 2026 AI Java Back-end**, com foco em Spring Boot, APIs REST e integração de aplicações Java com serviços de Inteligência Artificial.
 
 ---
 
@@ -320,4 +320,3 @@ O foco do projeto é demonstrar como recursos de **IA generativa podem ser integ
 **Daniel Ferreira**
 
 Projeto desenvolvido durante o **Santander Bootcamp 2026 — AI Java Back-end**, na trilha de desenvolvimento de APIs inteligentes com reconhecimento de fala e Spring Boot.
-https://github.com/DanSouzafs/Luizalabs-desafio/blob/master/pyproject.toml
