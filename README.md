@@ -1,14 +1,12 @@
 # 🚀 Kairos | Assistente Financeiro Inteligente por Voz
 
-API REST desenvolvida com **Java e Spring Boot** para gerenciamento de transações financeiras, integrando **Inteligência Artificial generativa e processamento de áudio**.
+O Kairos é uma API REST para gestão financeira desenvolvida com **Java e Spring Boot**, com integração de Inteligência Artificial multimodal por meio do **Spring AI e Google Gemini**.
 
-O Kairos permite registrar transações manualmente ou através de comandos de voz. No fluxo com IA, um arquivo de áudio é processado para extrair informações financeiras estruturadas, como descrição, valor e categoria. Após o processamento, a transação é persistida no banco de dados e a aplicação pode gerar uma confirmação em áudio utilizando Text-to-Speech.
+A aplicação permite registrar transações manualmente ou por comandos de voz. No fluxo com IA, um arquivo de áudio é processado para extrair informações financeiras estruturadas, como descrição, valor e categoria. Depois do processamento, a transação é salva no banco de dados e a aplicação pode gerar uma confirmação em áudio utilizando Text-to-Speech.
 
-Projeto desenvolvido durante o **Santander Bootcamp 2026 AI Java Back-end**, com foco em Spring Boot, APIs REST e integração de aplicações Java com serviços de Inteligência Artificial.
+O projeto foi desenvolvido durante o **Santander Bootcamp 2026 | AI Java Back-end**, com foco em APIs REST, Spring Boot, persistência de dados e integração de aplicações Java com serviços de IA.
 
----
-
-## Tecnologias
+## 🛠️ Tecnologias
 
 * Java 21
 * Spring Boot 4.1.0
@@ -19,38 +17,60 @@ Projeto desenvolvido durante o **Santander Bootcamp 2026 AI Java Back-end**, com
 * Hibernate
 * MariaDB
 * Docker Compose
-* Bean Validation
 * Lombok
-* OpenAPI / Swagger
+* Bean Validation
+* OpenAPI
+* Swagger UI
 * Gradle
 
----
+## ✨ Funcionalidades
 
-## Funcionalidades
+1. **Registro manual de transações**
 
-* Registro manual de transações financeiras
-* Registro de transações através de áudio
-* Processamento multimodal utilizando Google Gemini
-* Extração estruturada de dados financeiros
-* Categorização de transações
-* Persistência em MariaDB
-* Consulta de transações por categoria
-* Geração de resposta em áudio com Text-to-Speech
-* Auditoria automática da data de criação das transações
-* Documentação interativa com Swagger / OpenAPI
+   Permite criar transações financeiras através de uma requisição JSON tradicional.
 
----
+2. **Registro de transações por áudio**
 
-## Fluxo com Inteligência Artificial
+   O endpoint de IA recebe arquivos de áudio e utiliza o Google Gemini para interpretar o conteúdo e extrair os dados financeiros.
 
-O principal fluxo do projeto utiliza áudio como entrada:
+3. **Extração estruturada de dados**
+
+   O Spring AI converte a resposta do modelo para um objeto Java, permitindo identificar campos como descrição, valor e categoria.
+
+4. **Categorização de transações**
+
+   As informações interpretadas pela IA são associadas às categorias utilizadas pela aplicação.
+
+5. **Persistência em banco de dados**
+
+   As transações são armazenadas em MariaDB utilizando Spring Data JPA e Hibernate.
+
+6. **Consulta por categoria**
+
+   A API permite consultar transações já registradas utilizando a categoria como filtro.
+
+7. **Resposta em áudio**
+
+   Após o processamento da transação, a aplicação pode utilizar Text-to-Speech para gerar uma confirmação em áudio.
+
+8. **Auditoria automática**
+
+   O JPA Auditing registra automaticamente a data de criação das transações.
+
+9. **Documentação interativa da API**
+
+   Os endpoints podem ser visualizados e testados através do Swagger UI, utilizando a especificação OpenAPI.
+
+## 🎙️ Fluxo com IA
+
+O fluxo principal funciona da seguinte forma:
 
 ```text
 Áudio do usuário
       ↓
 Google Gemini
       ↓
-Extração de dados financeiros
+Extração dos dados financeiros
       ↓
 TransactionRequest
       ↓
@@ -61,15 +81,23 @@ Text-to-Speech
 Resposta em áudio
 ```
 
-Por exemplo, o usuário pode enviar um áudio dizendo:
+Exemplo de entrada:
 
-> "Gastei 40 reais na padaria."
+```text
+"Gastei 30 reais em pão e 10 reais em queijo e presunto."
+```
 
-A aplicação processa a informação, identifica os dados necessários para a transação, salva o registro e gera uma resposta de confirmação.
+A aplicação interpreta a fala, organiza os dados da transação, calcula o valor correspondente, persiste as informações e pode devolver uma confirmação em áudio.
 
----
+## 🏗️ Organização do projeto
 
-## Endpoints
+O projeto mantém separadas as responsabilidades de domínio, aplicação e infraestrutura.
+
+A entidade de domínio `Transaction` representa os conceitos da aplicação, enquanto a camada de persistência utiliza sua própria representação para comunicação com o banco de dados.
+
+Essa separação reduz o acoplamento entre as regras da aplicação e os detalhes de infraestrutura.
+
+## 📌 Endpoints principais
 
 ### Criar transação manualmente
 
@@ -87,9 +115,7 @@ Exemplo:
 }
 ```
 
----
-
-### Criar transação utilizando IA e áudio
+### Criar transação com IA
 
 ```http
 POST /transactions/ai
@@ -97,15 +123,13 @@ POST /transactions/ai
 
 O endpoint recebe um arquivo de áudio utilizando `multipart/form-data`.
 
-Parâmetro:
+Exemplo de parâmetro:
 
 ```text
-file: arquivo .mp3 ou .wav
+file: audio.mp3
 ```
 
-O áudio é processado pela integração de IA para gerar os dados estruturados da transação.
-
----
+O áudio é processado pelo Gemini e convertido em dados financeiros estruturados.
 
 ### Consultar transações por categoria
 
@@ -119,52 +143,28 @@ Exemplo:
 GET /transactions/GROCERIES
 ```
 
-Retorna as transações armazenadas naquela categoria.
+A resposta contém as transações registradas naquela categoria.
 
----
+## ⚙️ Pré-requisitos
 
-## Arquitetura
-
-O projeto procura manter separadas as responsabilidades relacionadas a:
-
-```text
-API / Controllers
-       ↓
-Application / Services
-       ↓
-Domain
-       ↓
-Infrastructure / Persistence
-       ↓
-MariaDB
-```
-
-A entidade de domínio e a representação utilizada na persistência são mantidas separadas, reduzindo o acoplamento entre regra de negócio e infraestrutura.
-
----
-
-## Pré-requisitos
-
-Para executar o projeto localmente:
+Antes de executar o projeto, tenha instalado:
 
 * Java 21
 * Docker
 * Docker Compose
-* Chave de API do Google Gemini
-* Chave de API da ElevenLabs
 
----
-
-## Configuração das APIs de IA
-
-A aplicação espera duas variáveis de ambiente:
+Também são necessárias as seguintes variáveis de ambiente:
 
 ```text
 GEMINI_API_KEY
 ELEVENLABS_API_KEY
 ```
 
-### Linux / macOS
+Nunca envie chaves reais de API para o GitHub.
+
+## 🔐 Configuração das variáveis de ambiente
+
+### Linux e macOS
 
 ```bash
 export GEMINI_API_KEY="sua-chave"
@@ -173,42 +173,38 @@ export ELEVENLABS_API_KEY="sua-chave"
 
 ### IntelliJ IDEA
 
-Em:
+Acesse:
 
 ```text
-Run → Edit Configurations → Environment variables
+Run > Edit Configurations > Environment variables
 ```
 
-adicione:
+Adicione:
 
 ```text
 GEMINI_API_KEY=sua-chave
 ELEVENLABS_API_KEY=sua-chave
 ```
 
-> Nunca envie chaves de API reais para o GitHub.
+## 🗄️ Banco de dados
 
----
+O projeto utiliza MariaDB através do Docker Compose.
 
-## Banco de dados
-
-O ambiente local utiliza **MariaDB** através do Docker Compose.
-
-A configuração padrão utiliza:
+A configuração local utiliza:
 
 ```text
 Banco: kairos
 Usuário: kairos_user
-Porta local: 3310
+Porta: 3310
 ```
 
-Suba o banco com:
+Para iniciar o banco:
 
 ```bash
 docker compose up -d
 ```
 
-Confira o container:
+Para verificar o container:
 
 ```bash
 docker ps
@@ -220,13 +216,11 @@ O serviço deverá aparecer como:
 kairos-db
 ```
 
-O volume `kairos_data` é utilizado para persistir os dados do MariaDB.
+Os dados são persistidos no volume Docker `kairos_data`.
 
----
+## ▶️ Executando a aplicação
 
-## Executando a aplicação
-
-No Linux/macOS:
+No Linux ou macOS:
 
 ```bash
 ./gradlew bootRun
@@ -238,85 +232,64 @@ No Windows:
 gradlew.bat bootRun
 ```
 
-Quando a aplicação iniciar corretamente, o Spring Boot ficará disponível em:
+Quando a aplicação iniciar corretamente, ela ficará disponível em:
 
 ```text
 http://localhost:8080
 ```
 
----
+## 📚 Swagger e OpenAPI
 
-## Swagger / OpenAPI
-
-Com a aplicação em execução, acesse:
+Com a aplicação em execução, abra:
 
 ```text
 http://localhost:8080/swagger-ui/index.html
 ```
 
-A documentação permite visualizar e testar os endpoints diretamente pelo navegador.
+O Swagger UI permite visualizar e testar os endpoints da API diretamente pelo navegador.
 
-Principais operações disponíveis:
-
-```text
-POST /transactions
-POST /transactions/ai
-GET  /transactions/{category}
-```
-
----
-
-## Banco e persistência
-
-As transações são persistidas utilizando:
-
-* Spring Data JPA
-* Hibernate
-* MariaDB
-
-O projeto também utiliza auditoria do JPA para registrar automaticamente a data de criação das transações.
-
----
-
-## Estrutura do projeto
+A especificação OpenAPI também pode ser acessada em:
 
 ```text
-src/
-├── main/
-│   ├── java/
-│   └── resources/
-└── test/
-
-compose.yml
-build.gradle
-settings.gradle
-gradlew
-gradlew.bat
+http://localhost:8080/v3/api-docs
 ```
 
----
+OpenAPI é utilizado apenas para descrever e documentar a API REST. A integração de Inteligência Artificial do projeto utiliza Google Gemini.
 
-## Objetivo do projeto
+## 🐳 Docker Compose
+
+O MariaDB utilizado localmente é configurado pelo arquivo `compose.yml`.
+
+A porta `3306` do container é exposta localmente como:
+
+```text
+3310
+```
+
+Isso permite que a aplicação acesse o banco através de:
+
+```text
+jdbc:mariadb://localhost:3310/kairos
+```
+
+## 🎯 Objetivo do projeto
 
 O Kairos foi desenvolvido para colocar em prática conceitos de:
 
 * desenvolvimento back-end com Java;
-* criação de APIs REST com Spring Boot;
-* persistência com JPA e bancos relacionais;
-* integração de aplicações com modelos de IA;
-* processamento de entradas multimodais;
+* APIs REST com Spring Boot;
+* persistência com JPA e banco de dados relacional;
+* integração com modelos de IA;
+* processamento de áudio;
 * Structured Output;
 * integração com serviços externos;
-* organização e separação de responsabilidades;
-* Docker para infraestrutura local;
-* documentação de APIs com OpenAPI.
+* Docker e infraestrutura local;
+* documentação de APIs com OpenAPI e Swagger.
 
-O foco do projeto é demonstrar como recursos de **IA generativa podem ser integrados a uma aplicação back-end tradicional**, mantendo persistência de dados, regras de domínio e uma API REST utilizável independentemente do fluxo de IA.
+O foco do projeto é demonstrar como recursos de Inteligência Artificial podem ser integrados a uma aplicação back-end tradicional, mantendo API REST, persistência de dados e separação de responsabilidades.
 
----
-
-## Autor
+## 👨‍💻 Autor
 
 **Daniel Ferreira**
 
-Projeto desenvolvido durante o **Santander Bootcamp 2026 — AI Java Back-end**, na trilha de desenvolvimento de APIs inteligentes com reconhecimento de fala e Spring Boot.
+Projeto desenvolvido durante o **Santander Bootcamp 2026 | AI Java Back-end**, na etapa de desenvolvimento de APIs inteligentes com reconhecimento de fala e Spring Boot.
